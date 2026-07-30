@@ -2,6 +2,8 @@
 
 # KV Cache
 
+> 사전 지식: [GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성](../GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성) (GPU 메모리 구성)
+
 > 이 문서는 일반적인 Decoder-only Transformer의 Causal Full Attention을 기준으로 설명함.
 > Sliding Window Attention, MLA(Multi-head Latent Attention), Cross Attention, Prefix Cache 공유, KV Cache 양자화 등 다른 구조와 최적화가 적용된 모델은 계산 방식이 달라질 수 있음.
 
@@ -414,23 +416,9 @@ MQA, KV Head 1개
 
 ### 3.1 LLM 서빙의 GPU 메모리 구성
 
-LLM 서빙에서 GPU 메모리는 대략 다음 영역으로 나뉨.
-
-```text
-GPU Memory
-├── Model Weights
-├── KV Cache
-├── Activations / Temporary Buffers
-├── CUDA Graph
-├── NCCL / Communication Buffers
-└── CUDA Runtime 및 기타 오버헤드
-```
-
-실제 구성은 모델 구조, 추론 엔진, 병렬화 방식과 설정에 따라 달라질 수 있음.
+GPU 메모리 전체 구성(Weights / KV Cache / Activations / Communication 등)은 **[GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성](../GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성)** 문서에서 정리함. 여기서는 KV Cache 관련 핵심만 다룸.
 
 Model Weights는 모델을 GPU에 적재한 이후 크기가 비교적 고정적임.
-
-반면 요청이 사용하는 KV Cache의 양은 다음 요소에 따라 달라짐.
 
 ```text
 요청이 사용하는 KV Cache

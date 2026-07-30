@@ -1,4 +1,6 @@
-# vLLM 
+# vLLM
+
+> 사전 지식: [GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성](../GPU_Infra/GPU_CUDA_PyTorch_Basics.md#vram---gpu-메모리-구성) (GPU 메모리 구성), [LLM/KV_Cache.md](../LLM/KV_Cache.md) (KV Cache 기초, PagedAttention)
 
 vLLM은 KV Cache를 효율적으로 관리해 더 많은 요청을 동시에 처리하고 GPU 처리량을 높이는 LLM 추론, 서빙 엔진이며 PagedAttention, 동적 배칭, 스케줄링, Prefix Caching 등이 모두 KV Cache와 연결됨
 ![alt text](images/image.png)
@@ -83,7 +85,7 @@ Scheduler가 확인하는 정보
 - 요청별로 이미 계산된 토큰 수
 - 요청별로 추가 계산해야 하는 토큰 수
 - 현재 실행 단계의 Token Budget
-- 사용 가능한 KV Cache Block
+- 사용 가능한 KV Cache Block ([KV Cache Block 구조](../LLM/KV_Cache.md#53-vllm의-kv-cache-block))
 - 요청의 우선순위와 완료 상태
 
 vLLM V1의 Unified Scheduler는 Prefill 요청과 Decode 요청을 완전히 분리된 두 종류의 작업으로만 다루지 않음.
